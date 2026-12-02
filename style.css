@@ -143,3 +143,11 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding-top:12px;font-si
   .whogrid{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr}
 }
+
+/* 이달 판매조건 바로가기 (사내 전용 비공개 페이지 링크) */
+.terms-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px;padding:12px 16px;border:1px solid #0f4c3a;border-radius:10px;background:#0f4c3a;color:#fff;text-decoration:none}
+.terms-strip:hover{text-decoration:none;background:#0b3b2d}
+.terms-strip .lk{font-size:12px;font-weight:700;background:#fff7e0;color:#92400e;padding:2px 9px;border-radius:999px}
+.terms-strip b{font-size:15.5px}
+.terms-strip .go{margin-left:auto;font-size:13.5px;color:#bbf7d0;font-weight:600}
+@media(max-width:640px){.terms-strip .go{margin-left:0;width:100%}}

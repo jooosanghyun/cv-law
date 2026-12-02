@@ -51,6 +51,9 @@
   .day.sel .dot { background:#0f4c3a; }
   .tabBtn { border:1px solid #d1d5db; background:#fff; border-radius:8px; padding:9px 12px; font-size:13px; font-weight:700; color:#374151; cursor:pointer; font-family:inherit; }
   .tabBtn:hover { background:#f3f4f6; }
+  .termsBtn { text-decoration:none; background:#0f4c3a; color:#fff; border-color:#0f4c3a; }
+  .termsBtn:hover { background:#0b3b2d; }
+  @media (max-width:640px){ .termsBtn { display:none; } }
   .tabBtn.on { border-color:#0f4c3a; color:#0f4c3a; background:#ecfdf5; }
   .tabBtn,#todayBtn,#dateBtn { white-space:nowrap; }
   @media (max-width:640px){
@@ -68,6 +71,7 @@
 <div id="topbar">
   <div id="brand">CV REGULATION <span>WATCH</span> &middot; 상용차 법규 모니터링 &middot; <span id="latestTag"></span></div>
   <div id="rightctrls">
+    <a class="tabBtn termsBtn" href="https://claude.ai/artifact/Dj3k2fMw93VoeaPneyvntU" target="_blank" rel="noopener">이달 판매조건</a>
     <button class="tabBtn" id="tabWatch" type="button">감시 목록</button>
     <button class="tabBtn" id="tabGuide" type="button">기본 가이드</button>
     <button id="todayBtn" type="button">TODAY</button>
