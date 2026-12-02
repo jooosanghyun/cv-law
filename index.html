@@ -18,7 +18,7 @@
   #topbar { position:sticky; top:0; z-index:100; display:flex; justify-content:space-between; align-items:center;
             background:#fff; border-bottom:1px solid #e5e7eb; padding:8px 16px; height:56px; }
   #brand { font-weight:800; font-size:13px; color:#0f4c3a; letter-spacing:0.3px; }
-  #brand span { color:#16a34a; }
+  #brand span { color:#15803d; }
   #dateBtn { display:flex; align-items:center; gap:10px; border:none; background:#0f4c3a; border-radius:8px;
              padding:10px 18px; font-size:15px; font-weight:700; color:#fff; cursor:pointer; font-family:inherit; }
   #dateBtn:hover { background:#15803d; }
@@ -39,9 +39,9 @@
   #calGrid { display:grid; grid-template-columns:repeat(7,1fr); row-gap:2px; text-align:center; }
   .dow { font-size:11.5px; color:#6b7280; font-weight:700; padding:4px 0 6px 0; }
   .day { position:relative; height:40px; display:flex; align-items:center; justify-content:center; font-size:13px; }
-  .day b { width:32px; height:32px; line-height:32px; border-radius:50%; font-weight:400; }
+  .day b { width:38px; height:38px; line-height:38px; border-radius:50%; font-weight:400; }
   .day.off b { color:#d1d5db; }
-  .day.no b  { color:#9ca3af; }
+  .day.no b  { color:#6b7280; }
   .day.has b { color:#15803d; font-weight:700; cursor:pointer; }
   .day.has b:hover { background:#ecfdf5; }
   .day.sel b { background:#0f4c3a; color:#fff; font-weight:700; cursor:pointer; }
@@ -52,7 +52,16 @@
   .tabBtn { border:1px solid #d1d5db; background:#fff; border-radius:8px; padding:9px 12px; font-size:13px; font-weight:700; color:#374151; cursor:pointer; font-family:inherit; }
   .tabBtn:hover { background:#f3f4f6; }
   .tabBtn.on { border-color:#0f4c3a; color:#0f4c3a; background:#ecfdf5; }
-  #frame { width:100%; height:calc(100vh - 56px); border:none; display:block; }
+  .tabBtn,#todayBtn,#dateBtn { white-space:nowrap; }
+  @media (max-width:640px){
+    #topbar { padding:6px 8px; }
+    #brand { display:none; }
+    #rightctrls { width:100%; gap:6px; justify-content:space-between; }
+    .tabBtn,#todayBtn { padding:9px 9px; font-size:13px; }
+    #dateBtn { padding:9px 11px; font-size:14px; gap:6px; }
+    #calPop { left:8px; right:8px; width:auto; }
+  }
+  #frame { width:100%; height:calc(100vh - 56px); height:calc(100dvh - 56px); border:none; display:block; }
 </style>
 </head>
 <body>
@@ -99,7 +108,7 @@
   function showPage(t){
     $('frame').src = t + '.html';
     setTab(t);
-    $('dateLabel').textContent = '일자별 보기';
+    $('dateLabel').textContent = (window.innerWidth<=640) ? '날짜' : '일자별 보기';
     if (history.replaceState) history.replaceState(null,'','#'+t);
     $('todayBtn').disabled = false;
   }
@@ -110,7 +119,7 @@
     cur = d;
     $('frame').src = 'archive/Law_Monitoring_' + d + '.html';
     var o = p(d), dt = new Date(o.y, o.m-1, o.day);
-    $('dateLabel').textContent = o.m + '월 ' + o.day + '일 ' + WD[dt.getDay()] + '요일';
+    $('dateLabel').textContent = (window.innerWidth<=640) ? (o.m + '/' + o.day + ' ' + WD[dt.getDay()]) : (o.m + '월 ' + o.day + '일 ' + WD[dt.getDay()] + '요일');
     if (history.replaceState) history.replaceState(null,'','#'+d);
     renderCal();
     updateTodayBtn();
