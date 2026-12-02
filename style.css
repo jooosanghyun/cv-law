@@ -1,0 +1,75 @@
+/* 상용차 법규 모니터링 — 공통 스타일 (archive/*.html, guide.html, watch.html 공용) */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+:root{
+  --ink:#111827; --ink2:#4b5563; --ink3:#6b7280; --line:#e5e7eb; --bg:#fff; --soft:#f8fafc;
+  --brand:#0f4c3a; --brand2:#15803d; --brandSoft:#ecfdf5;
+  --red:#b91c1c; --redSoft:#fef2f2; --amber:#b45309; --amberSoft:#fffbeb;
+  --blue:#1d4ed8; --blueSoft:#eff6ff; --gray:#475569; --graySoft:#f1f5f9;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:13.5px;line-height:1.6}
+.page{max-width:980px;margin:0 auto;padding:24px 24px 56px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* 타이틀 */
+.mast{text-align:center;margin:8px 0 18px}
+.mast h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-0.3px}
+.mast .date{font-size:13px;color:var(--ink2);margin-top:4px}
+.mast .scope{font-size:12px;color:var(--ink3);margin-top:4px}
+
+/* 신호 바 */
+.signal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 20px}
+.signal .s{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--soft)}
+.signal .k{font-size:11.5px;color:var(--ink3);font-weight:600}
+.signal .v{font-size:20px;font-weight:800;color:var(--brand)}
+.signal .n{font-size:11.5px;color:var(--ink2)}
+
+/* 핵심 박스 */
+.top{background:var(--brandSoft);border-left:4px solid var(--brand2);padding:12px 16px;margin:0 0 24px;border-radius:0 8px 8px 0}
+.top .h{font-weight:800;color:var(--brand);font-size:13px;margin-bottom:6px;letter-spacing:0.3px}
+.top ol{margin:0;padding-left:20px}
+.top li{margin:5px 0;font-size:13.3px}
+.top li b{color:var(--brand)}
+
+/* 섹션 */
+h2{font-size:15px;font-weight:800;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--brand);display:flex;align-items:baseline;gap:8px}
+h2 .cnt{font-size:12px;color:var(--ink3);font-weight:600}
+.empty{color:var(--ink3);font-size:12.5px;padding:8px 0}
+
+/* 항목 카드 */
+.item{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0}
+.item .t{font-weight:700;font-size:14px;margin:4px 0}
+.item .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:var(--ink3)}
+.item .body{font-size:13px;color:var(--ink);margin-top:4px}
+.item .body ul{margin:4px 0;padding-left:18px}
+.item .impact{margin-top:8px;background:var(--amberSoft);border-radius:6px;padding:7px 10px;font-size:12.6px}
+.item .impact b{color:var(--amber)}
+.item .src{margin-top:6px;font-size:11.5px;color:var(--ink3)}
+
+/* 태그 */
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.tag.law{background:var(--blueSoft);color:var(--blue)}
+.tag.sub{background:var(--brandSoft);color:var(--brand2)}
+.tag.pro{background:var(--graySoft);color:var(--gray)}
+.tag.sec{background:#f5f3ff;color:#6d28d9}
+.tag.st-pre{background:var(--amberSoft);color:var(--amber)}   /* 예고 */
+.tag.st-pub{background:var(--blueSoft);color:var(--blue)}     /* 공포 */
+.tag.st-eff{background:var(--redSoft);color:var(--red)}       /* 시행 */
+.tag.st-plan{background:var(--graySoft);color:var(--gray)}    /* 계획·예산안 */
+.tag.new{background:var(--red);color:#fff}
+.dday{font-weight:800;color:var(--red)}
+
+/* 표 */
+table.t{width:100%;border-collapse:collapse;font-size:12.6px;margin:8px 0}
+table.t th{background:var(--soft);text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-weight:700;color:var(--ink2);white-space:nowrap}
+table.t td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+
+/* 가이드 */
+.guide h3{font-size:14px;margin:18px 0 6px;color:var(--brand)}
+.guide p,.guide li{font-size:13px}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--ink2);margin:10px 0}
+
+footer{margin-top:32px;border-top:1px solid var(--line);padding-top:12px;font-size:11.5px;color:var(--ink3);line-height:1.8}
+@media(max-width:640px){.signal{grid-template-columns:repeat(2,1fr)}.page{padding:16px}}

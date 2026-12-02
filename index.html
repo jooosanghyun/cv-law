@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="256x256" href="favicon-256.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0f4c3a">
+<title>상용차 법규 모니터링 · 직판본부</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:Pretendard,'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif; color:#111827; background:#fff; }
+  #topbar { position:sticky; top:0; z-index:100; display:flex; justify-content:space-between; align-items:center;
+            background:#fff; border-bottom:1px solid #e5e7eb; padding:8px 16px; height:56px; }
+  #brand { font-weight:800; font-size:13px; color:#0f4c3a; letter-spacing:0.3px; }
+  #brand span { color:#16a34a; }
+  #dateBtn { display:flex; align-items:center; gap:10px; border:none; background:#0f4c3a; border-radius:8px;
+             padding:10px 18px; font-size:15px; font-weight:700; color:#fff; cursor:pointer; font-family:inherit; }
+  #dateBtn:hover { background:#15803d; }
+  #rightctrls { display:flex; align-items:center; gap:10px; }
+  #todayBtn { border:1px solid #0f4c3a; background:#fff; border-radius:8px; padding:9px 14px; font-size:13px;
+              font-weight:700; color:#0f4c3a; cursor:pointer; font-family:inherit; letter-spacing:0.5px; }
+  #todayBtn:hover { background:#ecfdf5; }
+  #todayBtn:disabled { border-color:#d1d5db; color:#d1d5db; cursor:default; background:#fff; }
+  #dateBtn .chev { color:#bbf7d0; font-size:12px; }
+  #calPop { display:none; position:absolute; top:54px; right:12px; width:308px; background:#fff;
+            border:1px solid #e5e7eb; border-radius:10px; box-shadow:0 8px 24px rgba(17,24,39,0.12); padding:12px 14px; }
+  #calPop.open { display:block; }
+  #calHead { display:flex; justify-content:space-between; align-items:center; margin:2px 2px 8px 2px; }
+  #calTitle { font-weight:800; font-size:13.5px; color:#111827; }
+  .navBtn { border:none; background:none; cursor:pointer; color:#4b5563; font-size:12px; padding:4px 8px; border-radius:4px; }
+  .navBtn:hover { background:#f3f4f6; }
+  .navBtn:disabled { color:#d1d5db; cursor:default; background:none; }
+  #calGrid { display:grid; grid-template-columns:repeat(7,1fr); row-gap:2px; text-align:center; }
+  .dow { font-size:11.5px; color:#6b7280; font-weight:700; padding:4px 0 6px 0; }
+  .day { position:relative; height:40px; display:flex; align-items:center; justify-content:center; font-size:13px; }
+  .day b { width:32px; height:32px; line-height:32px; border-radius:50%; font-weight:400; }
+  .day.off b { color:#d1d5db; }
+  .day.no b  { color:#9ca3af; }
+  .day.has b { color:#15803d; font-weight:700; cursor:pointer; }
+  .day.has b:hover { background:#ecfdf5; }
+  .day.sel b { background:#0f4c3a; color:#fff; font-weight:700; cursor:pointer; }
+  /* 자사(타타대우) 관련 뉴스가 실린 날 — 숫자 아래 점 마커 */
+  .day .dot { position:absolute; left:50%; bottom:2px; transform:translateX(-50%);
+              width:4px; height:4px; border-radius:50%; background:#15803d; pointer-events:none; }
+  .day.sel .dot { background:#0f4c3a; }
+  .tabBtn { border:1px solid #d1d5db; background:#fff; border-radius:8px; padding:9px 12px; font-size:13px; font-weight:700; color:#374151; cursor:pointer; font-family:inherit; }
+  .tabBtn:hover { background:#f3f4f6; }
+  .tabBtn.on { border-color:#0f4c3a; color:#0f4c3a; background:#ecfdf5; }
+  #frame { width:100%; height:calc(100vh - 56px); border:none; display:block; }
+</style>
+</head>
+<body>
+<div id="topbar">
+  <div id="brand">CV REGULATION <span>WATCH</span> &middot; 상용차 법규 모니터링 &middot; <span id="latestTag"></span></div>
+  <div id="rightctrls">
+    <button class="tabBtn" id="tabWatch" type="button">감시 목록</button>
+    <button class="tabBtn" id="tabGuide" type="button">기본 가이드</button>
+    <button id="todayBtn" type="button">TODAY</button>
+    <button id="dateBtn" type="button"><span id="dateLabel"></span><span class="chev">&#9662;</span></button>
+  </div>
+  <div id="calPop">
+    <div id="calHead">
+      <div id="calTitle"></div>
+      <div>
+        <button class="navBtn" id="prevM" type="button">&#9650;</button>
+        <button class="navBtn" id="nextM" type="button">&#9660;</button>
+      </div>
+    </div>
+    <div id="calGrid"></div>
+  </div>
+</div>
+<iframe id="frame" title="clipping"></iframe>
+<script>
+(function(){
+  var DATES = ["20261202"]; // @@DATES@@ (build_index.py가 자동 갱신)
+  var TATA = {"20261202": 2}; // @@MARKS@@ { YYYYMMDD: 핵심 변동 건수 } — 캘린더 점 마커 (build_index.py가 자동 갱신)
+  var AVAIL = {}; DATES.forEach(function(d){ AVAIL[d] = true; });
+  var WD = ['일','월','화','수','목','금','토'];
+  var minD = DATES[DATES.length-1], maxD = DATES[0];
+  var cur = (location.hash||'').replace('#','');
+  if (!AVAIL[cur]) cur = DATES[0];
+  var viewY, viewM;
+
+  function $(id){ return document.getElementById(id); }
+  function p(d){ return { y:+d.slice(0,4), m:+d.slice(4,6), day:+d.slice(6,8) }; }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function key(y,m,day){ return ''+y+pad(m)+pad(day); }
+
+  function setTab(t){
+    $('tabGuide').classList.toggle('on', t==='guide');
+    $('tabWatch').classList.toggle('on', t==='watch');
+  }
+  function showPage(t){
+    $('frame').src = t + '.html';
+    setTab(t);
+    $('dateLabel').textContent = '일자별 보기';
+    if (history.replaceState) history.replaceState(null,'','#'+t);
+    $('todayBtn').disabled = false;
+  }
+  $('tabGuide').onclick = function(e){ e.stopPropagation(); showPage('guide'); };
+  $('tabWatch').onclick = function(e){ e.stopPropagation(); showPage('watch'); };
+  function show(d){
+    setTab('');
+    cur = d;
+    $('frame').src = 'archive/Law_Monitoring_' + d + '.html';
+    var o = p(d), dt = new Date(o.y, o.m-1, o.day);
+    $('dateLabel').textContent = o.m + '월 ' + o.day + '일 ' + WD[dt.getDay()] + '요일';
+    if (history.replaceState) history.replaceState(null,'','#'+d);
+    renderCal();
+    updateTodayBtn();
+  }
+
+  function renderCal(){
+    if (!viewY) { var o = p(cur); viewY = o.y; viewM = o.m; }
+    $('calTitle').textContent = viewY + '년 ' + viewM + '월';
+    var minYM = +minD.slice(0,6), maxYM = +maxD.slice(0,6), ym = viewY*100+viewM;
+    $('prevM').disabled = ym <= minYM;
+    $('nextM').disabled = ym >= maxYM;
+    var g = $('calGrid'); g.innerHTML = '';
+    for (var w=0; w<7; w++){ var e=document.createElement('div'); e.className='dow'; e.textContent=WD[w]; g.appendChild(e); }
+    var first = new Date(viewY, viewM-1, 1);
+    var start = new Date(viewY, viewM-1, 1 - first.getDay());
+    for (var i=0;i<42;i++){
+      var dt = new Date(start.getFullYear(), start.getMonth(), start.getDate()+i);
+      var k = key(dt.getFullYear(), dt.getMonth()+1, dt.getDate());
+      var cell = document.createElement('div'), inner = document.createElement('b');
+      inner.textContent = dt.getDate();
+      var inMonth = (dt.getMonth()+1) === viewM && dt.getFullYear() === viewY;
+      if (!inMonth) cell.className = 'day off';
+      else if (k === cur) cell.className = 'day sel';
+      else if (AVAIL[k]) cell.className = 'day has';
+      else cell.className = 'day no';
+      if (AVAIL[k]) (function(kk){
+        inner.onclick = function(){ show(kk); $('calPop').classList.remove('open'); };
+      })(k);
+      cell.appendChild(inner);
+      if (inMonth && TATA[k]) {
+        var dot = document.createElement('span');
+        dot.className = 'dot';
+        cell.title = '시행·공포 등 핵심 변동 ' + TATA[k] + '건';
+        cell.appendChild(dot);
+      }
+      g.appendChild(cell);
+    }
+  }
+
+  $('dateBtn').onclick = function(e){
+    e.stopPropagation();
+    var pop = $('calPop');
+    if (!pop.classList.contains('open')) { var o = p(cur); viewY = o.y; viewM = o.m; renderCal(); }
+    pop.classList.toggle('open');
+  };
+  $('calPop').onclick = function(e){ e.stopPropagation(); };
+  document.addEventListener('click', function(){ $('calPop').classList.remove('open'); });
+  $('prevM').onclick = function(){ if(--viewM < 1){ viewM=12; viewY--; } renderCal(); };
+  $('nextM').onclick = function(){ if(++viewM > 12){ viewM=1; viewY++; } renderCal(); };
+  window.addEventListener('hashchange', function(){
+    var h = (location.hash||'').replace('#','');
+    if (h==='guide' || h==='watch') { showPage(h); return; }
+    if (AVAIL[h] && h !== cur) show(h);
+  });
+
+  function todayKey(){ var n=new Date(); return key(n.getFullYear(), n.getMonth()+1, n.getDate()); }
+  function todayTarget(){ var t=todayKey(); return AVAIL[t] ? t : DATES[0]; }
+  function updateTodayBtn(){ $('todayBtn').disabled = (cur === todayTarget()); }
+  $('latestTag').textContent = DATES.length ? ('최신 ' + DATES[0].slice(0,4)+'-'+DATES[0].slice(4,6)+'-'+DATES[0].slice(6,8)) : '';
+  $('todayBtn').onclick = function(e){
+    e.stopPropagation();
+    var tgt = todayTarget();
+    viewY = +tgt.slice(0,4); viewM = +tgt.slice(4,6);
+    show(tgt);
+    $('calPop').classList.remove('open');
+  };
+
+  var h0 = (location.hash||'').replace('#','');
+  if (h0==='guide' || h0==='watch') showPage(h0); else show(cur);
+})();
+</script>
+</body>
+</html>
