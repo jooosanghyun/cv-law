@@ -151,3 +151,8 @@ footer{margin-top:30px;border-top:1px solid var(--line);padding-top:12px;font-si
 .terms-strip b{font-size:15.5px}
 .terms-strip .go{margin-left:auto;font-size:13.5px;color:#bbf7d0;font-weight:600}
 @media(max-width:640px){.terms-strip .go{margin-left:0;width:100%}}
+
+/* 직판 견적계산기 바로가기 (사내 전용 비공개 페이지 링크, 판매조건 줄 바로 아래) */
+.terms-strip.quote-strip{background:#fff;color:#0f4c3a;margin-top:-6px}
+.terms-strip.quote-strip:hover{background:#ecfdf5}
+.terms-strip.quote-strip .go{color:#0f4c3a}
